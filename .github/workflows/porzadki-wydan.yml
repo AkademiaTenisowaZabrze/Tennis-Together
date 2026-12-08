@@ -23,7 +23,7 @@ jobs:
           ZOSTAW: "3"
         run: |
           gh api "repos/$REPO/releases?per_page=100" \
-            --jq "[.[] | select(.draft == false and .tag_name != \"debug-latest\")] | sort_by(.created_at) | reverse | .[$ZOSTAW:][] | \"\(.id) \(.tag_name)\"" \
+            --jq "[.[] | select(.draft == false and .published_at != null and .tag_name != \"debug-latest\")] | sort_by(.published_at) | reverse | .[$ZOSTAW:][] | \"\(.id) \(.tag_name)\"" \
           | while read -r id tag; do
               echo "Usuwam stare wydanie $tag (tag zostaje)"
               gh api -X DELETE "repos/$REPO/releases/$id"
