@@ -96,6 +96,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: tennis-together-v${{ github.run_number }}
+          retention-days: 7  # kompilacje znikają po 7 dniach, gotowe wersje są w wydaniach/chmurze
           path: android/app/build/outputs/apk/release/tennis-together-v${{ github.run_number }}.apk
           if-no-files-found: error
 
