@@ -14,3 +14,13 @@ Na komputerze Pawła działa jeden emulator Pixel 8, z którego korzysta kilka p
 Hooki w `.claude/settings.json` pilnują tego automatycznie: komenda `adb`, `emulator`, `gradlew install...` albo `cap run` zostanie zablokowana, jeśli emulator ma inny projekt, a na koniec każdej odpowiedzi emulator jest zwalniany. Blokada nieużywana przez 20 minut wygasa sama. Nie używaj `wymus`, chyba że Paweł o to poprosi.
 
 Skrypt jest taki sam we wszystkich repozytoriach (sportfamily, activity-hub, pilka-ladowanie, tennis-tracker, Tennis-Together, pzt-rankingi-source). Zmieniając go, zmień wszystkie kopie naraz, bo dzielą ten sam katalog blokady `~/.emulator-kolejka`.
+
+## GitHub Actions: oszczędnie (zasada dla wszystkich projektów Pawła)
+
+Od 9.12.2026 GitHub Actions w repo prywatnych konta pmesznik jest zablokowane (wyczerpany darmowy limit, a Paweł nie płaci za GitHub). Repo prywatne budujemy na komputerze Pawła skryptem `scripts\wydaj.ps1`. To repo jest publiczne, a w repo publicznych standardowe runnery GitHuba są darmowe, więc Actions tu działa.
+
+- APK buduje workflow `android-debug-apk.yml` po każdym pushu na main (wydanie debug-vN i stały link debug-latest, który musi zostać). Klucz wydawniczy jest w sekretach repo, a jego kopia na komputerze Pawła w folderze `tennis-together-klucz-podpisu`.
+- Nie przenoś tego repo do prywatnych bez zgody Pawła: wtedy każda kompilacja zacznie zużywać płatny limit.
+- Nie dodawaj workflowów na macOS i nie zapisuj artefaktów przebiegu, jeśli plik i tak trafia do wydania.
+- Wydania: aktualna wersja i 2 starsze jako zapas (sortowanie po published_at, nigdy po created_at).
+- Żadnych płatnych pakietów ani budżetów GitHub.
