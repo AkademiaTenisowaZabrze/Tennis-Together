@@ -4,21 +4,30 @@
       {
         "matcher": "Bash|PowerShell",
         "hooks": [
-          { "type": "command", "command": "cd \"$CLAUDE_PROJECT_DIR\" && bash scripts/emulator-kolejka.sh hook-przed" }
+          {
+            "type": "command",
+            "command": "bash -c 'cd \"$CLAUDE_PROJECT_DIR\" && bash scripts/emulator-kolejka.sh hook-przed'"
+          }
         ]
       }
     ],
     "Stop": [
       {
         "hooks": [
-          { "type": "command", "command": "cd \"$CLAUDE_PROJECT_DIR\" && bash scripts/emulator-kolejka.sh hook-koniec" }
+          {
+            "type": "command",
+            "command": "bash -c 'cd \"$CLAUDE_PROJECT_DIR\" && bash scripts/emulator-kolejka.sh hook-koniec'"
+          }
         ]
       }
     ],
     "SessionEnd": [
       {
         "hooks": [
-          { "type": "command", "command": "cd \"$CLAUDE_PROJECT_DIR\" && bash scripts/emulator-kolejka.sh hook-koniec" }
+          {
+            "type": "command",
+            "command": "bash -c 'cd \"$CLAUDE_PROJECT_DIR\" && bash scripts/emulator-kolejka.sh hook-koniec'"
+          }
         ]
       }
     ]
