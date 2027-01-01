@@ -24,7 +24,9 @@ Skrypt jest taki sam we wszystkich repozytoriach (sportfamily, activity-hub, pil
 
 ## GitHub Actions: oszczędnie (zasada dla wszystkich projektów Pawła)
 
-Od 9.12.2026 GitHub Actions w repo prywatnych konta pmesznik jest zablokowane (wyczerpany darmowy limit, a Paweł nie płaci za GitHub). Repo prywatne budujemy na komputerze Pawła skryptem `scripts\wydaj.ps1`. To repo jest publiczne, a w repo publicznych standardowe runnery GitHuba są darmowe, więc Actions tu działa.
+W grudniu 2026 wyczerpał się darmowy limit GitHub Actions w repo prywatnych konta pmesznik (odnawia się co miesiąc). Paweł nie płaci za GitHub, konto nie ma karty. Repo prywatne budujemy na komputerze Pawła skryptem `scripts\wydaj.ps1`. To repo jest publiczne, a w repo publicznych standardowe runnery GitHuba są darmowe, więc Actions tu działa.
+
+**Zasada Pawła (1.01.2027):** wszystko, co się da, budujemy i wydajemy na komputerze Pawła. GitHub Actions tylko wyjątkowo, gdy komputer jest niedostępny, i zawsze po wyraźnej zgodzie Pawła: zanim uruchomisz workflow, przywrócisz automatyczne uruchamianie albo dodasz nowy workflow, zapytaj go wprost i poczekaj na „tak”. Jedna zgoda dotyczy jednego uruchomienia.
 
 - APK buduje workflow `android-debug-apk.yml` po każdym pushu na main (wydanie debug-vN i stały link debug-latest, który musi zostać). Klucz wydawniczy jest w sekretach repo, a jego kopia na komputerze Pawła w folderze `tennis-together-klucz-podpisu`.
 - Nie przenoś tego repo do prywatnych bez zgody Pawła: wtedy każda kompilacja zacznie zużywać płatny limit.
